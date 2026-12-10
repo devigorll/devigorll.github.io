@@ -1,1269 +1,627 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 
 <head>
-
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>Igor Cruz | Dados, TI e Desenvolvimento</title>
 
-    <title>Igor Cruz | Portfólio</title>
+    <meta name="description" content="Portfólio de Igor Cruz: Auxiliar de TI e estudante de Ciência de Dados na FATEC Jundiaí. Projetos em Python, SQL Server, Power BI, APIs e aplicações web.">
+    <meta name="keywords" content="Igor Cruz, Ciência de Dados, Python, SQL Server, Power BI, FastAPI, Supabase, Portfólio">
+    <meta name="author" content="Igor Cruz">
+    <meta name="theme-color" content="#08090b">
 
-    <meta name="description"
-          content="Portfólio de Igor Cruz - Auxiliar de TI e estudante de Ciência de Dados.">
+    <meta property="og:title" content="Igor Cruz | Dados, TI e Desenvolvimento">
+    <meta property="og:description" content="Projetos de dados, back-end e web de Igor Cruz.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/perfil/web/foto11.webp">
 
-    <meta name="keywords"
-          content="Python, SQL Server, Power BI, Ciência de Dados, Desenvolvedor">
+    <!-- Aplica o tema salvo antes da pintura, evitando "piscar" -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("portfolio-theme");
+                if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+            } catch (e) {}
+            document.documentElement.classList.add("js");
+        })();
+    </script>
 
-    <meta name="author"
-          content="Igor Cruz">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2308090b'/><path d='M34 34 L20 50 L34 66 M66 34 L80 50 L66 66 M56 28 L44 72' fill='none' stroke='%235b8cff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 
-    <link rel="icon"
-          href="assets/icons/favicon.png">
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Fonts -->
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-
-    <!-- ICONS -->
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <!-- FAV ICON TOPZERA MLKOTE -->
-
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23121212'/><path d='M35 35 L20 50 L35 65 M65 35 L80 50 L65 65 M55 30 L45 70' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    <!-- Imagem principal com prioridade -->
+    <link rel="preload" as="image" href="assets/images/perfil/web/foto11.webp" type="image/webp">
 
     <!-- CSS -->
-
-<link rel="stylesheet" href="css/reset.css">
-<link rel="stylesheet" href="css/variables.css">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/animations.css">
-<link rel="stylesheet" href="css/responsive.css">
-
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
 
-    <!--==========================
-        CURSOR
-    ===========================-->
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <div class="cursor"></div>
+    <!-- Barra de progresso da rolagem -->
+    <div id="progress-bar" aria-hidden="true"></div>
 
-    <div class="cursor-dot"></div>
+    <!-- Cursor personalizado (apenas mouse) -->
+    <div class="cursor" aria-hidden="true"></div>
 
-    <!--==========================
-        LOADER
-    ===========================-->
-
-    <div id="loader">
-
-        <div class="loader-logo">
-
-            <span>I</span>
-
-        </div>
-
-        <h2>Carregando...</h2>
-
-    </div>
-
-    <!--==========================
-        SCROLL PROGRESS
-    ===========================-->
-
-    <div id="progress-bar"></div>
-
-    <!--==========================
-        BACKGROUND
-    ===========================-->
-
-    <div class="background">
-
-        <div class="gradient one"></div>
-
-        <div class="gradient two"></div>
-
-        <canvas id="particles"></canvas>
-
+    <!-- Fundo: grade e brilho -->
+    <div class="backdrop" aria-hidden="true">
+        <div class="backdrop-grid"></div>
+        <div class="backdrop-glow"></div>
     </div>
 
     <!--==========================
         HEADER
     ===========================-->
-
     <header id="header">
+        <div class="container header-inner">
 
-        <div class="container">
-
-            <a href="#home"
-               class="logo">
-
-                Igor<span>.</span>
-
+            <a href="#home" class="logo" aria-label="Igor Cruz, voltar ao início">
+                <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+                <span>igor<span class="accent">.</span>cruz</span>
             </a>
 
-            <nav id="nav">
-
+            <nav id="nav" aria-label="Navegação principal">
                 <ul>
-
-                    <li><a href="#home">Home</a></li>
-
                     <li><a href="#about">Sobre</a></li>
-
-                    <li><a href="#skills">Tecnologias</a></li>
-
+                    <li><a href="#skills">Stack</a></li>
                     <li><a href="#projects">Projetos</a></li>
-
-                    <li><a href="#experience">Experiência</a></li>
-
+                    <li><a href="#journey">Trajetória</a></li>
                     <li><a href="#contact">Contato</a></li>
-
                 </ul>
-
             </nav>
 
-            <div class="header-buttons">
-
-                <button id="theme-toggle">
-
-                    <i class="fa-solid fa-moon"></i>
-
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar para tema claro">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
                 </button>
 
-                <button id="menu-btn">
+                <a href="#contact" class="btn btn-primary btn-sm header-cta">Fale comigo</a>
 
-                    <i class="fa-solid fa-bars"></i>
-
+                <button id="menu-btn" class="icon-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <span class="burger" aria-hidden="true"><span></span><span></span></span>
                 </button>
-
             </div>
 
         </div>
-
     </header>
 
+    <main id="conteudo">
+
+        <!--==========================
+            HERO
+        ===========================-->
+        <section id="home" class="hero" aria-labelledby="hero-title">
+
+            <div class="hero-word" aria-hidden="true">DADOS</div>
+
+            <div class="container hero-grid">
+
+                <div class="hero-copy">
+
+                    <p class="eyebrow" data-hero>
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        Ciência de Dados · TI · Desenvolvimento
+                    </p>
+
+                    <h1 id="hero-title" class="hero-title" data-hero>
+                        <span class="hero-hello">Olá, eu sou</span>
+                        <span class="hero-name">Igor Cruz</span>
+                    </h1>
+
+                    <p class="hero-role" data-hero>
+                        <span class="prompt" aria-hidden="true">&gt;_</span>
+                        <span class="visually-hidden">Estudante de Ciência de Dados, Auxiliar de TI, Python e SQL Server, dashboards em Power BI, APIs e aplicações web.</span>
+                        <span id="typing" aria-hidden="true" data-words='["Estudante de Ciência de Dados","Auxiliar de TI","Python & SQL Server","Dashboards em Power BI","APIs e aplicações web"]'>Estudante de Ciência de Dados</span><span class="caret" aria-hidden="true"></span>
+                    </p>
+
+                    <p class="hero-lead" data-hero>
+                        Estudante de Ciência de Dados na FATEC Jundiaí e Auxiliar de TI.
+                        Uso Python, SQL Server e Power BI para transformar dados em respostas
+                        e construo as aplicações que colocam essas respostas para funcionar.
+                    </p>
+
+                    <div class="hero-actions" data-hero>
+                        <a href="#projects" class="btn btn-primary magnetic">
+                            Ver projetos <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                        </a>
+                        <a href="assets/pdf/curriculo_igor_cruz.pdf" download class="btn btn-ghost magnetic">
+                            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Baixar CV
+                        </a>
+                    </div>
+
+                    <ul class="socials" data-hero aria-label="Redes sociais">
+                        <li><a href="https://github.com/devigorll" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.linkedin.com/in/igorcruzll" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+                        <li><a href="https://instagram.com/i.cruzll" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.youtube.com/@DataVerse123-u8v" target="_blank" rel="noopener noreferrer" aria-label="YouTube (DataVerse)"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+                    </ul>
+
+                </div>
+
+                <div class="hero-visual" data-hero>
+                    <div class="orbit" aria-hidden="true">
+                        <span class="orbit-ring"></span>
+                        <span class="orbit-ring two"></span>
+                        <span class="orbit-dot"></span>
+                    </div>
+
+                    <figure class="portrait" data-tilt>
+                        <img src="assets/images/perfil/web/foto11.webp" alt="Retrato de Igor Cruz" width="720" height="1279" fetchpriority="high">
+                        <figcaption class="portrait-tag">
+                            <span class="mono">Barra Funda · SP</span>
+                        </figcaption>
+                    </figure>
+
+                    <div class="float-chip chip-a" aria-hidden="true"><i class="fa-brands fa-python"></i> Python</div>
+                    <div class="float-chip chip-b" aria-hidden="true"><i class="fa-solid fa-database"></i> SQL Server</div>
+                    <div class="float-chip chip-c" aria-hidden="true"><i class="fa-solid fa-chart-column"></i> Power BI</div>
+                </div>
+
+            </div>
+
+            <div class="marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span>Python</span><span>SQL Server</span><span>Power BI</span><span>Pandas</span><span>FastAPI</span><span>Supabase</span><span>Streamlit</span><span>n8n</span><span>JavaScript</span><span>Next.js</span><span>Tableau</span><span>Excel</span>
+                    <span>Python</span><span>SQL Server</span><span>Power BI</span><span>Pandas</span><span>FastAPI</span><span>Supabase</span><span>Streamlit</span><span>n8n</span><span>JavaScript</span><span>Next.js</span><span>Tableau</span><span>Excel</span>
+                </div>
+            </div>
+
+            <a href="#about" class="scroll-cue" aria-label="Rolar para a seção Sobre">
+                <span></span>
+            </a>
+        </section>
+
+        <!--==========================
+            NÚMEROS
+        ===========================-->
+        <section id="stats" class="stats" aria-label="Números">
+            <div class="container stats-grid">
+                <div class="stat reveal">
+                    <strong><span class="counter" data-source="projects">0</span></strong>
+                    <span>Projetos no GitHub</span>
+                </div>
+                <div class="stat reveal">
+                    <strong><span class="counter" data-source="techs">0</span>+</strong>
+                    <span>Tecnologias nos projetos</span>
+                </div>
+                <div class="stat reveal">
+                    <strong><span class="counter" data-target="2">0</span>+</strong>
+                    <span>Anos em TI</span>
+                </div>
+                <div class="stat reveal">
+                    <strong><span class="counter" data-target="8">0</span></strong>
+                    <span>Formações e cursos</span>
+                </div>
+            </div>
+        </section>
+
+        <!--==========================
+            01 · SOBRE
+        ===========================-->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container">
+
+                <header class="section-head reveal">
+                    <span class="section-index">01</span>
+                    <p class="section-kicker">Quem sou eu</p>
+                    <h2 id="about-title">Sobre <em>mim</em></h2>
+                </header>
+
+                <div class="about-grid">
+
+                    <div class="about-text">
+                        <p class="about-lead reveal">
+                            Da infraestrutura de TI para a Ciência de Dados: gosto de entender
+                            como as coisas funcionam por dentro e de usar dados para
+                            <span class="highlight">resolver problemas reais</span>.
+                        </p>
+
+                        <p class="reveal">
+                            Minha trajetória na tecnologia começou no suporte corporativo, onde desenvolvi
+                            habilidades em infraestrutura, Active Directory, Microsoft 365, TOTVS e atendimento
+                            aos usuários.
+                        </p>
+                        <p class="reveal">
+                            Hoje curso Ciência de Dados na FATEC Jundiaí e estou migrando a carreira para a área
+                            de Dados, usando Python, SQL Server, Power BI e inteligência de dados para desenvolver
+                            soluções modernas.
+                        </p>
+                        <p class="reveal">
+                            Nas horas vagas, sou apaixonado por futebol e jogo todos os fins de semana.
+                        </p>
+
+                        <dl class="about-info reveal">
+                            <div><dt>Nome</dt><dd>Igor Cruz</dd></div>
+                            <div><dt>Idade</dt><dd>20 anos</dd></div>
+                            <div><dt>Cidade</dt><dd>Barra Funda · SP</dd></div>
+                            <div><dt>Objetivo</dt><dd>Data Science</dd></div>
+                        </dl>
+                    </div>
+
+                    <div class="about-side">
+                        <figure class="about-photo reveal">
+                            <img src="assets/images/perfil/web/cavanhaque.webp" alt="Igor Cruz de perfil, em ambiente escuro" width="540" height="960" loading="lazy" decoding="async">
+                        </figure>
+
+                        <div class="services reveal">
+                            <p class="mono services-title">// o que eu faço</p>
+                            <ul>
+                                <li><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Dashboards em Power BI</li>
+                                <li><i class="fa-solid fa-database" aria-hidden="true"></i> Modelagem e consultas SQL</li>
+                                <li><i class="fa-solid fa-robot" aria-hidden="true"></i> Automações em Python e n8n</li>
+                                <li><i class="fa-solid fa-code" aria-hidden="true"></i> APIs e aplicações web</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!--==========================
+            02 · STACK
+        ===========================-->
+        <section id="skills" class="section" aria-labelledby="skills-title">
+            <div class="container">
+
+                <header class="section-head reveal">
+                    <span class="section-index">02</span>
+                    <p class="section-kicker">Minha caixa de ferramentas</p>
+                    <h2 id="skills-title">Skills &amp; <em>tecnologias</em></h2>
+                </header>
+
+                <div class="accordion" id="skills-accordion">
+
+                    <div class="acc-item reveal is-open">
+                        <h3>
+                            <button class="acc-trigger" type="button" aria-expanded="true" aria-controls="acc-1" id="acc-btn-1">
+                                <span class="acc-title">Dados &amp; BI</span>
+                                <span class="acc-sub">Análise, visualização e modelagem</span>
+                                <span class="acc-num mono">[ 01 ]</span>
+                                <i class="fa-solid fa-chevron-down acc-icon" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="acc-panel" id="acc-1" role="region" aria-labelledby="acc-btn-1">
+                            <div class="acc-inner">
+                                <ul class="skill-list">
+                                    <li><i class="fa-brands fa-python" aria-hidden="true"></i> Python</li>
+                                    <li><i class="fa-solid fa-table" aria-hidden="true"></i> Pandas · NumPy</li>
+                                    <li><i class="fa-solid fa-chart-area" aria-hidden="true"></i> Matplotlib · Seaborn</li>
+                                    <li><i class="fa-solid fa-database" aria-hidden="true"></i> SQL Server</li>
+                                    <li><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Power BI</li>
+                                    <li><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Tableau</li>
+                                    <li><i class="fa-solid fa-file-excel" aria-hidden="true"></i> Excel</li>
+                                    <li><i class="fa-solid fa-display" aria-hidden="true"></i> Streamlit</li>
+                                    <li><i class="fa-solid fa-book" aria-hidden="true"></i> Jupyter</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="acc-item reveal">
+                        <h3>
+                            <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-2" id="acc-btn-2">
+                                <span class="acc-title">Back-end &amp; Automação</span>
+                                <span class="acc-sub">APIs, bancos de dados e fluxos automatizados</span>
+                                <span class="acc-num mono">[ 02 ]</span>
+                                <i class="fa-solid fa-chevron-down acc-icon" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="acc-panel" id="acc-2" role="region" aria-labelledby="acc-btn-2">
+                            <div class="acc-inner">
+                                <ul class="skill-list">
+                                    <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> FastAPI</li>
+                                    <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i> SQLAlchemy · Pydantic</li>
+                                    <li><i class="fa-solid fa-server" aria-hidden="true"></i> Supabase · PostgreSQL</li>
+                                    <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> n8n · Webhooks</li>
+                                    <li><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Faker (dados sintéticos)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="acc-item reveal">
+                        <h3>
+                            <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-3" id="acc-btn-3">
+                                <span class="acc-title">Web</span>
+                                <span class="acc-sub">Interfaces responsivas e publicação</span>
+                                <span class="acc-num mono">[ 03 ]</span>
+                                <i class="fa-solid fa-chevron-down acc-icon" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="acc-panel" id="acc-3" role="region" aria-labelledby="acc-btn-3">
+                            <div class="acc-inner">
+                                <ul class="skill-list">
+                                    <li><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML5</li>
+                                    <li><i class="fa-brands fa-css3-alt" aria-hidden="true"></i> CSS3</li>
+                                    <li><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</li>
+                                    <li><i class="fa-solid fa-n" aria-hidden="true"></i> Next.js · TypeScript</li>
+                                    <li><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Vercel · GitHub Pages</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="acc-item reveal">
+                        <h3>
+                            <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-4" id="acc-btn-4">
+                                <span class="acc-title">Infraestrutura &amp; Ferramentas</span>
+                                <span class="acc-sub">Suporte corporativo e versionamento</span>
+                                <span class="acc-num mono">[ 04 ]</span>
+                                <i class="fa-solid fa-chevron-down acc-icon" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div class="acc-panel" id="acc-4" role="region" aria-labelledby="acc-btn-4">
+                            <div class="acc-inner">
+                                <ul class="skill-list">
+                                    <li><i class="fa-brands fa-microsoft" aria-hidden="true"></i> Microsoft 365</li>
+                                    <li><i class="fa-solid fa-network-wired" aria-hidden="true"></i> Active Directory</li>
+                                    <li><i class="fa-solid fa-building" aria-hidden="true"></i> TOTVS Protheus</li>
+                                    <li><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git · GitHub</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!--==========================
+            03 · PROJETOS
+        ===========================-->
+        <section id="projects" class="section" aria-labelledby="projects-title">
+            <div class="container">
+
+                <header class="section-head reveal">
+                    <span class="section-index">03</span>
+                    <p class="section-kicker">Direto do GitHub</p>
+                    <h2 id="projects-title">Projetos <em>selecionados</em> e todo o resto</h2>
+                    <p class="section-desc">
+                        Todos os repositórios públicos relevantes, de análises de dados a APIs e produtos web.
+                        Filtre por área ou busque por nome e tecnologia.
+                    </p>
+                </header>
+
+                <div class="project-toolbar reveal">
+                    <div class="filters" id="project-filters" role="group" aria-label="Filtrar projetos por área"></div>
+
+                    <label class="search">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <span class="visually-hidden">Buscar projeto</span>
+                        <input type="search" id="project-search" placeholder="Buscar: Python, Supabase, API..." autocomplete="off">
+                    </label>
+                </div>
+
+                <p class="project-count mono" id="project-count" aria-live="polite"></p>
+
+                <div id="projects-container" class="projects-grid"></div>
+
+                <p class="projects-empty" id="projects-empty" hidden>
+                    Nenhum projeto encontrado com esse filtro.
+                    <button type="button" class="link-btn" id="projects-reset">Limpar filtros</button>
+                </p>
+
+                <div class="projects-more reveal">
+                    <a href="https://github.com/devigorll?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i> Ver tudo no GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!--==========================
+            04 · TRAJETÓRIA
+        ===========================-->
+        <section id="journey" class="section" aria-labelledby="journey-title">
+            <div class="container">
+
+                <header class="section-head reveal">
+                    <span class="section-index">04</span>
+                    <p class="section-kicker">Carreira e formação</p>
+                    <h2 id="journey-title">Minha <em>trajetória</em></h2>
+                </header>
+
+                <div class="journey-grid">
+
+                    <div class="journey-col">
+                        <h3 class="col-title mono">// linha do tempo</h3>
+
+                        <ol class="timeline">
+                            <li class="timeline-item reveal">
+                                <span class="timeline-year mono">2023</span>
+                                <h4>ETEC</h4>
+                                <p>Início da formação em Desenvolvimento de Sistemas.</p>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="timeline-year mono">2024</span>
+                                <h4>Jovem Aprendiz</h4>
+                                <p>Início da carreira em Tecnologia da Informação.</p>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="timeline-year mono">2025</span>
+                                <h4>FATEC</h4>
+                                <p>Início da graduação em Ciência de Dados.</p>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="timeline-year mono">2026</span>
+                                <h4>Auxiliar de TI</h4>
+                                <p>Infraestrutura, Power BI, SQL, Active Directory, Microsoft 365 e suporte corporativo.</p>
+                            </li>
+                            <li class="timeline-item is-future reveal">
+                                <span class="timeline-year mono">Próximo passo</span>
+                                <h4>Data Scientist</h4>
+                                <p>Atuar profissionalmente com Ciência de Dados, desenvolvendo soluções inteligentes.</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="journey-col">
+                        <h3 class="col-title mono">// experiência</h3>
+
+                        <article class="xp-card reveal">
+                            <div class="xp-head">
+                                <span class="xp-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+                                <div>
+                                    <h4>Auxiliar de T.I.</h4>
+                                    <p class="xp-org">JOTAEME FITAFER</p>
+                                </div>
+                                <span class="xp-date mono">2024 – 2026</span>
+                            </div>
+                            <p>
+                                Suporte técnico, Microsoft 365, Active Directory, TOTVS Protheus, Gatefy,
+                                infraestrutura, Power BI e administração de usuários.
+                            </p>
+                        </article>
+
+                        <article class="xp-card reveal">
+                            <div class="xp-head">
+                                <span class="xp-icon"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span>
+                                <div>
+                                    <h4>Professor de Pacote Office</h4>
+                                    <p class="xp-org">Microlins</p>
+                                </div>
+                                <span class="xp-date mono">2026</span>
+                            </div>
+                            <p>Aulas de Excel do básico ao avançado e dos softwares do Pacote Office.</p>
+                        </article>
+
+                        <h3 class="col-title mono">// formação</h3>
+
+                        <ul class="edu-list">
+                            <li class="reveal"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><div><strong>FATEC Jundiaí</strong><span>Ciência de Dados</span></div></li>
+                            <li class="reveal"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i><div><strong>ETEC</strong><span>Desenvolvimento de Sistemas</span></div></li>
+                            <li class="reveal"><i class="fa-solid fa-certificate" aria-hidden="true"></i><div><strong>SENAI</strong><span>Python para Data Science</span></div></li>
+                            <li class="reveal"><i class="fa-solid fa-file-excel" aria-hidden="true"></i><div><strong>SENAC</strong><span>Excel Avançado</span></div></li>
+                        </ul>
+
+                        <h3 class="col-title mono">// cursos &amp; certificados</h3>
+
+                        <ul class="cert-list reveal">
+                            <li><span>Power BI</span><small>Udemy</small></li>
+                            <li><span>SQL</span><small>Udemy</small></li>
+                            <li><span>Tableau</span><small>Udemy</small></li>
+                            <li><span>AWS</span><small class="is-progress">Em andamento</small></li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!--==========================
+            05 · CONTATO
+        ===========================-->
+        <section id="contact" class="section contact" aria-labelledby="contact-title">
+            <div class="container">
+
+                <header class="section-head reveal">
+                    <span class="section-index">05</span>
+                    <p class="section-kicker">Vamos conversar?</p>
+                    <h2 id="contact-title">Tem um desafio com <em>dados</em>?<br>Bora resolver.</h2>
+                </header>
+
+                <div class="contact-grid">
+
+                    <div class="contact-info reveal">
+                        <p>
+                            Estou aberto a novos desafios, oportunidades e projetos. Mande uma mensagem
+                            pelo formulário ou por qualquer um dos canais abaixo.
+                        </p>
+
+                        <div class="email-box">
+                            <a href="mailto:igorcruzlsls@gmail.com" class="email-link">igorcruzlsls@gmail.com</a>
+                            <button type="button" class="icon-btn copy-btn" id="copy-email" data-email="igorcruzlsls@gmail.com" aria-label="Copiar e-mail">
+                                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                            </button>
+                            <span class="copy-feedback" role="status" aria-live="polite"></span>
+                        </div>
+
+                        <ul class="contact-links">
+                            <li><a href="https://github.com/devigorll" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub <i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a></li>
+                            <li><a href="https://www.linkedin.com/in/igorcruzll" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn <i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a></li>
+                            <li><a href="https://instagram.com/i.cruzll" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram <i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a></li>
+                            <li><a href="https://www.youtube.com/@DataVerse123-u8v" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube <i class="fa-solid fa-arrow-up-right-from-square ext" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+
+                    <form id="contact-form" class="contact-form reveal" novalidate>
+                        <div class="field">
+                            <input type="text" id="cf-name" name="name" placeholder=" " autocomplete="name" required>
+                            <label for="cf-name">Seu nome</label>
+                        </div>
+                        <div class="field">
+                            <input type="email" id="cf-email" name="email" placeholder=" " autocomplete="email" required>
+                            <label for="cf-email">Seu e-mail</label>
+                        </div>
+                        <div class="field">
+                            <textarea id="cf-message" name="message" rows="5" placeholder=" " required></textarea>
+                            <label for="cf-message">Sua mensagem</label>
+                        </div>
+
+                        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+                        <button type="submit" class="btn btn-primary magnetic">
+                            Enviar mensagem <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        </button>
+                        <p class="form-note">O envio abre o seu aplicativo de e-mail com a mensagem já preenchida.</p>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
     <!--==========================
-        HERO
+        FOOTER
     ===========================-->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="#home" class="logo" aria-label="Voltar ao início">
+                <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+                <span>igor<span class="accent">.</span>cruz</span>
+            </a>
 
-    <section id="home">
+            <p class="footer-note">Feito à mão com HTML, CSS e JavaScript.</p>
 
-        <div class="container hero-container">
+            <ul class="socials" aria-label="Redes sociais">
+                <li><a href="https://github.com/devigorll" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/igorcruzll" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+                <li><a href="https://instagram.com/i.cruzll" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.youtube.com/@DataVerse123-u8v" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a></li>
+            </ul>
 
-            <div class="hero-left">
-
-                <span class="tag">
-
-                    Bem-vindo ao meu Portfólio
-
-                </span>
-
-                <h1>
-
-                    Olá,
-
-                    <br>
-
-                    Eu sou
-
-                    <span>
-
-                        Igor Cruz
-
-                    </span>
-
-                </h1>
-
-                <h2>
-
-                    <span id="typing"></span>
-
-                </h2>
-
-                <p>
-
-                    Sou estudante de Ciência de Dados pela FATEC,
-                    apaixonado por tecnologia, automação, desenvolvimento
-                    web, Python, SQL Server e Power BI.
-
-                    Meu objetivo é construir soluções inteligentes
-                    utilizando dados para resolver problemas reais.
-
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="#projects"
-                       class="btn primary">
-
-                        Ver Projetos
-
-                    </a>
-
-                    <a href="assets/pdf/curriculo_igor_cruz.pdf"
-                       download
-                       class="btn secondary">
-
-                        Download CV
-
-                    </a>
-
-                </div>
-
-                <div class="socials">
-
-                    <a href="https://github.com/devigorll"
-                       target="_blank">
-
-                        <i class="fab fa-github"></i>
-
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/igorcruzll"
-                       target="_blank">
-
-                        <i class="fab fa-linkedin"></i>
-
-                    </a>
-
-                    <a href="https://instagram.com/i.cruzll"
-                       target="_blank">
-
-                        <i class="fab fa-instagram"></i>
-
-                    </a>
-
-                    <a href="https://www.youtube.com/@DataVerse123-u8v"
-                       target="_blank">
-
-                        <i class="fab fa-youtube"></i>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="hero-right">
-
-                <div class="photo-wrapper">
-
-                    <div class="photo-border"></div>
-
-                    <img src="assets/images/perfil/foto11.jpeg"
-                         alt="Igor Cruz">
-
-                    <div class="floating-card card1">
-
-                        <i class="fa-brands fa-python"></i>
-
-                        Python
-
-                    </div>
-
-                    <div class="floating-card card2">
-
-                        <i class="fa-solid fa-database"></i>
-
-                        SQL Server
-
-                    </div>
-
-                    <div class="floating-card card3">
-
-                        <i class="fa-solid fa-chart-column"></i>
-
-                        Power BI
-
-                    </div>
-
-                </div>
-
-            </div>
-
+            <small>© <span id="year">2026</span> Igor Cruz. Todos os direitos reservados.</small>
         </div>
-
-        <a href="#about"
-           class="scroll-indicator">
-
-            <span></span>
-
-        </a>
-
-    </section>
-
-<!--==========================================
-    SOBRE MIM
-===========================================-->
-
-<section id="about">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>Quem sou eu</span>
-
-            <h2>Sobre Mim</h2>
-
-            <p>
-                Transformando ideias em soluções através da tecnologia.
-            </p>
-
-        </div>
-
-        <div class="about-container">
-
-            <div class="about-image reveal-left">
-
-                <div class="image-card">
-
-                    <img src="assets/images/perfil/cavanhaque.jpg"
-                        alt="Igor Cruz">
-
-                </div>
-
-            </div>
-
-            <div class="about-content reveal-right">
-
-                <h3>
-
-                    Auxiliar de TI
-                    <br>
-                    &
-                    <br>
-                    Estudante de Ciência de Dados
-
-                </h3>
-
-                <p>
-
-                    Minha trajetória na tecnologia começou atuando com suporte
-                    corporativo, onde desenvolvi habilidades em infraestrutura,
-                    Active Directory, Microsoft 365, TOTVS e atendimento aos usuários.
-
-                </p>
-
-                <p>
-
-                    Atualmente curso Ciência de Dados pela FATEC de Jundiaí,
-                    buscando migrar minha carreira para a área de Dados,
-                    utilizando Python, SQL Server, Power BI e Inteligência de Dados
-                    para desenvolver soluções modernas.
-
-                </p>
-
-                <p>
-                    Nas horas vagas, sou apaixonado por futebol e mantenho o hábito de praticar o esporte todos os fins de semana.
-                </p>
-
-                <div class="about-info">
-
-                    <div>
-
-                        <strong>Nome</strong>
-
-                        <span>Igor Cruz</span>
-
-                    </div>
-
-                    <div>
-
-                        <strong>Idade</strong>
-
-                        <span>20 anos</span>
-
-                    </div>
-
-                    <div>
-
-                        <strong>Cidade</strong>
-
-                        <span>Barra Funda - SP</span>
-
-                    </div>
-
-                    <div>
-
-                        <strong>Objetivo</strong>
-
-                        <span>Data Science</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!--==========================================
-ESTATÍSTICAS
-===========================================-->
-
-<section id="stats">
-
-    <div class="container">
-
-        <div class="stats-grid">
-
-            <div class="stat-card reveal">
-
-                <h3 class="counter" data-target="10">
-
-                    0
-
-                </h3>
-
-                <p>
-
-                    Tecnologias
-
-                </p>
-
-            </div>
-
-            <div class="stat-card reveal">
-
-                <h3 class="counter"
-                    data-target="5">
-
-                    0
-
-                </h3>
-
-                <p>
-
-                    Projetos
-
-                </p>
-
-            </div>
-
-            <div class="stat-card reveal">
-
-                <h3 class="counter"
-                    data-target="2">
-
-                    0
-
-                </h3>
-
-                <p>
-
-                    Anos em TI
-
-                </p>
-
-            </div>
-
-            <div class="stat-card reveal">
-
-                <h3>
-
-                    100%
-
-                </h3>
-
-                <p>
-
-                    Dedicação
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!--==========================================
-TECNOLOGIAS
-===========================================-->
-
-<section id="skills">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>Stack</span>
-
-            <h2>Tecnologias</h2>
-
-        </div>
-
-        <div class="skills-grid">
-
-            <div class="skill-card reveal">
-
-                <i class="fa-brands fa-python"></i>
-
-                <h3>Python</h3>
-
-            </div>
-
-            <div class="skill-card reveal">
-
-                <i class="fa-solid fa-database"></i>
-
-                <h3>SQL Server</h3>
-
-            </div>
-
-            <div class="skill-card reveal">
-
-                <i class="fa-solid fa-chart-column"></i>
-
-                <h3>Power BI</h3>
-
-            </div>
-
-            <div class="skill-card reveal">
-
-                <i class="fa-brands fa-html5"></i>
-
-                <h3>HTML5</h3>
-
-            </div>
-
-            <div class="skill-card reveal">
-
-                <i class="fa-brands fa-css3-alt"></i>
-
-                <h3>CSS3</h3>
-
-            </div>
-
-            <!--
-            <div class="skill-card reveal">
-
-                <i class="fa-brands fa-js"></i>
-
-                <h3>JavaScript</h3>
-
-            </div>
-            -->
-
-            <div class="skill-card reveal">
-
-                <i class="fa-brands fa-github"></i>
-
-                <h3>GitHub</h3>
-
-            </div>
-
-            <div class="skill-card reveal">
-
-                <i class="fa-solid fa-chart-pie"></i>
-
-                <h3>Tableau</h3>
-
-            </div>
-
-            <div class="skill-card reveal">
-
-                <i class="fa-solid fa-file-excel"></i>
-
-                <h3>Excel</h3>
-
-            </div>
-
-            <!--
-            <div class="skill-card reveal">
-
-                <i class="fa-solid fa-cloud"></i>
-
-                <h3>AWS</h3>
-
-            </div>
-            -->
-
-            <div class="skill-card reveal">
-
-                <i class="fa-solid fa-server"></i>
-
-                <h3>Microsoft 365</h3>
-
-            </div>
-
-            <div class="skill-card reveal">
-
-                <i class="fa-solid fa-network-wired"></i>
-
-                <h3>Active Directory</h3>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!--==========================================
-TIMELINE
-===========================================-->
-
-<section id="timeline">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>Minha Jornada</span>
-
-            <h2>Timeline</h2>
-
-        </div>
-
-        <div class="timeline">
-
-            <div class="timeline-item reveal-left">
-
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-content">
-
-                    <span>2023</span>
-
-                    <h3>ETEC</h3>
-
-                    <p>
-
-                        Início da formação em Desenvolvimento de Sistemas.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="timeline-item reveal-right">
-
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-content">
-
-                    <span>2024</span>
-
-                    <h3>Jovem Aprendiz</h3>
-
-                    <p>
-
-                        Início da carreira em Tecnologia da Informação.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="timeline-item reveal-left">
-
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-content">
-
-                    <span>2025</span>
-
-                    <h3>FATEC</h3>
-
-                    <p>
-
-                        Início da graduação em Ciência de Dados.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="timeline-item reveal-right">
-
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-content">
-
-                    <span>2026</span>
-
-                    <h3>Auxiliar de TI</h3>
-
-                    <p>
-
-                        Atuação com infraestrutura,
-                        Power BI,
-                        SQL,
-                        Active Directory,
-                        Microsoft 365
-                        e suporte corporativo.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="timeline-item reveal-left">
-
-                <div class="timeline-dot future"></div>
-
-                <div class="timeline-content">
-
-                    <span>Próximo passo</span>
-
-                    <h3>Data Scientist</h3>
-
-                    <p>
-
-                        Atuar profissionalmente
-                        com Ciência de Dados
-                        desenvolvendo soluções inteligentes.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!--==========================================
-SERVIÇOS
-===========================================-->
-
-<section id="services">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>O que faço</span>
-
-            <h2>Serviços</h2>
-
-        </div>
-
-        <div class="services-grid">
-
-            <div class="service-card reveal">
-
-                <i class="fa-solid fa-code"></i>
-
-                <h3>Desenvolvimento Web</h3>
-
-            </div>
-
-            <div class="service-card reveal">
-
-                <i class="fa-solid fa-chart-line"></i>
-
-                <h3>Dashboards Power BI</h3>
-
-            </div>
-
-            <div class="service-card reveal">
-
-                <i class="fa-solid fa-database"></i>
-
-                <h3>Banco de Dados</h3>
-
-            </div>
-
-            <div class="service-card reveal">
-
-                <i class="fa-solid fa-robot"></i>
-
-                <h3>Automações em Python</h3>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!--==========================================
-PROJETOS
-===========================================-->
-
-<section id="projects">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>Portfólio</span>
-
-            <h2>Projetos</h2>
-
-            <p>
-                Alguns dos projetos que desenvolvi.
-            </p>
-
-        </div>
-
-        <!-- Os projetos serão inseridos dinamicamente via js/github.js -->
-        <div id="projects-container">
-
-        </div>
-
-    </div>
-
-</section>
-
-<!--==========================================
-EXPERIÊNCIA
-===========================================-->
-
-<section id="experience">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>Carreira</span>
-
-            <h2>Experiência</h2>
-
-        </div>
-
-        <div class="experience-grid">
-
-            <div class="experience-card reveal">
-
-                <div class="experience-icon">
-
-                    <i class="fa-solid fa-briefcase"></i>
-
-                </div>
-
-                <div class="experience-content">
-
-                    <span>2024 • 2026</span>
-
-                    <h3>Auxiliar de T.I</h3>
-
-                    <h4>JOTAEME FITAFER</h4>
-
-                    <p>
-
-                        Atuação em suporte técnico,
-                        Microsoft 365,
-                        Active Directory,
-                        TOTVS Protheus,
-                        Gatefy,
-                        infraestrutura,
-                        Power BI
-                        e administração de usuários.
-
-                    </p>
-
-                </div>
-
-                <br>
-
-                <div class="experience-content">
-
-                    <span>2026 • 2026</span>
-
-                    <h3>Professor de Pacote Oficce</h3>
-
-                    <h4>Microlins</h4>
-
-                    <p>
-
-                        Aulas de Excel básico ao avançado,
-                        Softwares do Pacote Office,
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!--==========================================
-FORMAÇÃO
-===========================================-->
-
-<section id="education">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>Educação</span>
-
-            <h2>Formação Acadêmica</h2>
-
-        </div>
-
-        <div class="education-grid">
-
-            <div class="education-card reveal">
-
-                <i class="fa-solid fa-graduation-cap"></i>
-
-                <h3>FATEC Jundiaí</h3>
-
-                <p>
-
-                    Ciência de Dados
-
-                </p>
-
-            </div>
-
-            <div class="education-card reveal">
-
-                <i class="fa-solid fa-laptop-code"></i>
-
-                <h3>ETEC</h3>
-
-                <p>
-
-                    Desenvolvimento de Sistemas
-
-                </p>
-
-            </div>
-
-            <div class="education-card reveal">
-
-                <i class="fa-solid fa-certificate"></i>
-
-                <h3>SENAI</h3>
-
-                <p>
-
-                    Python para Data Science
-
-                </p>
-
-            </div>
-
-            <div class="education-card reveal">
-
-                <i class="fa-solid fa-file-excel"></i>
-
-                <h3>SENAC</h3>
-
-                <p>
-
-                    Excel Avançado
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!--==========================================
-CERTIFICADOS
-===========================================-->
-
-<section id="certificates">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>Especializações</span>
-
-            <h2>Cursos & Certificados</h2>
-
-        </div>
-
-        <div class="certificate-grid">
-
-            <div class="certificate-card reveal">
-
-                <i class="fa-solid fa-award"></i>
-
-                <h3>Power BI</h3>
-
-                <span>Udemy</span>
-
-            </div>
-
-            <div class="certificate-card reveal">
-
-                <i class="fa-solid fa-award"></i>
-
-                <h3>SQL</h3>
-
-                <span>Udemy</span>
-
-            </div>
-
-            <div class="certificate-card reveal">
-
-                <i class="fa-solid fa-award"></i>
-
-                <h3>Tableau</h3>
-
-                <span>Udemy</span>
-
-            </div>
-
-            <div class="certificate-card reveal">
-
-                <i class="fa-solid fa-award"></i>
-
-                <h3>AWS</h3>
-
-                <span>Em andamento</span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!--==========================================
-CONTATO
-===========================================-->
-
-<section id="contact">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>Vamos conversar?</span>
-
-            <h2>Contato</h2>
-
-        </div>
-
-        <div class="contact-wrapper">
-
-            <div class="contact-left reveal-left">
-
-                <h3>
-
-                    Gostou do meu trabalho?
-
-                </h3>
-
-                <p>
-
-                    Estou sempre aberto para novos desafios,
-                    oportunidades e projetos.
-
-                </p>
-
-                <div class="contact-links">
-
-                    <a href="mailto:igorcruzlsls@gmail.com">
-
-                        <i class="fa-solid fa-envelope"></i>
-
-                        Email
-
-                    </a>
-
-                    <a href="https://github.com/devigorll"
-                       target="_blank">
-
-                        <i class="fa-brands fa-github"></i>
-
-                        GitHub
-
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/igorcruzll"
-                       target="_blank">
-
-                        <i class="fa-brands fa-linkedin"></i>
-
-                        LinkedIn
-
-                    </a>
-
-                    <a href="https://instagram.com/i.cruzll"
-                       target="_blank">
-
-                        <i class="fa-brands fa-instagram"></i>
-
-                        Instagram
-
-                    </a>
-
-                    <a href="https://www.youtube.com/@DataVerse123-u8v"
-                       target="_blank">
-
-                        <i class="fa-brands fa-youtube"></i>
-
-                        YouTube
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="contact-right reveal-right">
-
-                <form id="contact-form">
-
-                    <input
-                        type="text"
-                        placeholder="Seu nome">
-
-                    <input
-                        type="email"
-                        placeholder="Seu e-mail">
-
-                    <textarea
-                        placeholder="Sua mensagem"></textarea>
-
-                    <button
-                        class="btn primary">
-
-                        Enviar Mensagem
-
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!--==========================================
-BOTÃO TOPO
-===========================================-->
-
-<button id="back-to-top">
-
-    <i class="fa-solid fa-arrow-up"></i>
-
-</button>
-
-<!--==========================================
-FOOTER
-===========================================-->
-
-<footer>
-
-    <div class="container">
-
-        <div class="footer-content">
-
-            <h2>
-
-                Igor<span>.</span>
-
-            </h2>
-
-            <p>
-
-                Desenvolvido com ❤️ utilizando HTML, CSS e JavaScript.
-
-            </p>
-
-            <div class="footer-socials">
-
-                <a href="https://github.com/devigorll"
-                   target="_blank">
-
-                    <i class="fab fa-github"></i>
-
-                </a>
-
-                <a href="https://linkedin.com/in/igorcruzll"
-                   target="_blank">
-
-                    <i class="fab fa-linkedin"></i>
-
-                </a>
-
-                <a href="https://instagram.com/i.cruzll"
-                   target="_blank">
-
-                    <i class="fab fa-instagram"></i>
-
-                </a>
-
-                <a href="https://www.youtube.com/@DataVerse123-u8v"
-                   target="_blank">
-
-                    <i class="fab fa-youtube"></i>
-
-                </a>
-
-            </div>
-
-            <small>
-
-                © 2026 Igor Cruz.
-                Todos os direitos reservados.
-
-            </small>
-
-        </div>
-
-    </div>
-
-</footer>
-
-<!--==========================================
-JAVASCRIPT
-===========================================-->
-
-<script src="js/main.js"></script>
-<script src="js/scroll.js"></script>
-<script src="js/theme.js"></script>
-<script src="js/typing.js"></script>
-<script src="js/cursor.js"></script>
-<script src="js/loader.js"></script>
-<script src="js/particles.js"></script>
-<script src="js/github.js"></script>
-<script src="js/animations.js"></script>
+    </footer>
+
+    <button id="back-to-top" class="icon-btn" type="button" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="js/projects-data.js" defer></script>
+    <script src="js/projects.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/effects.js" defer></script>
 
 </body>
 </html>

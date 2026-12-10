@@ -1,62 +1,360 @@
-/*==================================================
-CARDS DE PROJETOS MINIMALISTAS (1 POR LINHA / HORIZONTAL)
-==================================================*/
+/* ==========================================
+   PORTFÓLIO - IGOR CRUZ
+   components.css - Botões, cards, formulário, cursor
+   ========================================== */
 
-#projects-container {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-    max-width: 1000px;
-    margin: 2rem auto 0 auto;
+/* ---------- Botões ---------- */
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    letter-spacing: .01em;
+    white-space: nowrap;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        transform var(--dur) var(--ease-out),
+        background var(--dur-fast) ease,
+        color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        box-shadow var(--dur) ease;
 }
 
-.project-card {
-    background: var(--card-bg, rgba(255, 255, 255, 0.03));
-    border: 1px solid var(--glass-border, rgba(0, 0, 0, 0.08));
-    backdrop-filter: blur(12px);
-    border-radius: 24px;
-    overflow: hidden;
+.btn i {
+    font-size: .85em;
+    transition: transform var(--dur) var(--ease-out);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 8px 28px -10px var(--accent-glow);
+}
+
+.btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--text);
+    transform: translateY(101%);
+    transition: transform var(--dur) var(--ease-out);
+}
+
+.btn-primary:hover {
+    color: var(--bg);
+    box-shadow: 0 12px 36px -10px var(--accent-glow);
+}
+
+.btn-primary:hover::before {
+    transform: translateY(0);
+}
+
+.btn-ghost {
+    border: 1px solid var(--line-strong);
+    background: var(--glass);
+    color: var(--text);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn:hover i.fa-arrow-down {
+    transform: translateY(3px);
+}
+
+.btn:hover i.fa-paper-plane,
+.btn:hover i.fa-arrow-up-right-from-square {
+    transform: translate(3px, -3px);
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.btn-sm {
+    min-height: 40px;
+    padding: 8px 18px;
+}
+
+.icon-btn {
     display: grid;
-    grid-template-columns: 45% 55%;
-    align-items: stretch;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--glass);
+    color: var(--text);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur) var(--ease-out);
+}
+
+.icon-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.icon-btn:active {
+    transform: scale(.92);
+}
+
+#theme-toggle i {
+    transition: transform .6s var(--ease-out);
+}
+
+#theme-toggle:hover i {
+    transform: rotate(40deg);
+}
+
+.link-btn {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- Redes sociais ---------- */
+.socials {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.socials a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    color: var(--text-2);
+    transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur) var(--ease-out), background var(--dur-fast) ease;
+}
+
+.socials a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-3px);
+}
+
+/* ---------- Voltar ao topo ---------- */
+#back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity var(--dur) ease, visibility var(--dur) ease, transform var(--dur) var(--ease-out), border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+#back-to-top.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   PROJETOS
+   ========================================== */
+.project-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--text-2);
+    transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.filter-btn .count {
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    color: var(--text-3);
+    transition: color var(--dur-fast) ease;
+}
+
+.filter-btn:hover {
+    color: var(--text);
+    border-color: var(--text-3);
+}
+
+.filter-btn[aria-pressed="true"] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+}
+
+.filter-btn[aria-pressed="true"] .count {
+    color: var(--bg);
+    opacity: .7;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: min(100%, 300px);
+    padding: 0 16px;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--text-3);
+    transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    outline: none;
+    color: var(--text);
+    font-size: var(--fs-sm);
+}
+
+.search input::placeholder {
+    color: var(--text-3);
+}
+
+.project-count {
+    margin: var(--space-5) 0 var(--space-4);
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: dense;
+    gap: var(--space-5);
+}
+
+.projects-empty {
+    padding: var(--space-8) 0;
+    text-align: center;
+    color: var(--text-2);
+}
+
+.projects-more {
+    margin-top: var(--space-7);
+    display: flex;
+    justify-content: center;
+}
+
+/* Card */
+.project-card {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    overflow: hidden;
+    transition: transform var(--dur) var(--ease-out), border-color var(--dur-fast) ease, box-shadow var(--dur) ease;
+}
+
+/* brilho que segue o mouse */
+.project-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx) var(--my), var(--accent-soft), transparent 45%);
+    opacity: 0;
+    transition: opacity var(--dur) ease;
 }
 
 .project-card:hover {
     transform: translateY(-4px);
-    border-color: var(--color-primary);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
 }
 
-/* CARROSSEL DE IMAGENS (LADO ESQUERDO) */
-.project-carousel {
-    position: relative;
-    width: 100%;
-    min-height: 320px;
-    height: 100%;
-    overflow: hidden;
-    background: rgba(0, 0, 0, 0.04);
+.project-card:hover::before {
+    opacity: 1;
 }
+
+.project-card.is-featured {
+    grid-column: span 2;
+}
+
+.project-card.is-featured .project-media {
+    aspect-ratio: 2 / 1;
+}
+
+
+.project-card.is-entering {
+    animation: card-in .6s var(--ease-out) both;
+}
+
+/* Mídia / carrossel */
+.project-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+}
+
 
 .carousel-track {
-    position: relative;
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: 0;
 }
 
 .carousel-slide {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 0.5s ease-in-out;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    visibility: hidden;
+    transition: opacity .6s ease, visibility .6s ease;
 }
 
 .carousel-slide.active {
     opacity: 1;
-    z-index: 1;
+    visibility: visible;
 }
 
 .carousel-slide img {
@@ -64,167 +362,445 @@ CARDS DE PROJETOS MINIMALISTAS (1 POR LINHA / HORIZONTAL)
     height: 100%;
     object-fit: cover;
     object-position: top center;
+    transition: transform 1.2s var(--ease-out);
 }
 
-/* Botões do Carrossel */
+.project-card:hover .carousel-slide.active img {
+    transform: scale(1.04);
+}
+
 .carousel-btn {
     position: absolute;
     top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
+    z-index: 3;
+    display: grid;
+    place-items: center;
     width: 38px;
     height: 38px;
+    margin-top: -19px;
     border-radius: 50%;
-    background: var(--card-bg, rgba(255, 255, 255, 0.8));
-    border: 1px solid var(--glass-border, rgba(0, 0, 0, 0.1));
-    color: var(--text-color, #111827);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+    background: rgba(8, 9, 11, .66);
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: .75rem;
+    opacity: 0;
     backdrop-filter: blur(6px);
-    transition: all 0.2s ease;
+    -webkit-backdrop-filter: blur(6px);
+    transition: opacity var(--dur-fast) ease, transform var(--dur) var(--ease-out), background var(--dur-fast) ease;
+}
+
+.carousel-btn.prev { left: 12px; transform: translateX(-6px); }
+.carousel-btn.next { right: 12px; transform: translateX(6px); }
+
+.project-media:hover .carousel-btn,
+.carousel-btn:focus-visible {
+    opacity: 1;
+    transform: translateX(0);
 }
 
 .carousel-btn:hover {
-    background: var(--color-primary);
-    color: #FFFFFF;
-    border-color: var(--color-primary);
+    background: var(--accent);
+    color: #050608;
 }
 
-.carousel-btn.prev { left: 12px; }
-.carousel-btn.next { right: 12px; }
-
-/* Indicadores / Dots */
 .carousel-dots {
     position: absolute;
-    bottom: 12px;
     left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
+    bottom: 12px;
+    z-index: 3;
     display: flex;
-    gap: 6px;
-    background: rgba(0, 0, 0, 0.2);
-    padding: 4px 10px;
-    border-radius: 20px;
-    backdrop-filter: blur(4px);
+    gap: 2px;
+    padding: 4px 6px;
+    transform: translateX(-50%);
+    border-radius: var(--radius-pill);
+    background: rgba(8, 9, 11, .5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
 }
 
 .carousel-dot {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+}
+
+.carousel-dot::before {
+    content: "";
     width: 6px;
     height: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-    transition: all 0.3s ease;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, .45);
+    transition: width var(--dur) var(--ease-out), background var(--dur-fast) ease;
 }
 
-.carousel-dot.active {
-    background: #FFFFFF;
+.carousel-dot.active::before {
     width: 16px;
-    border-radius: 8px;
+    background: #fff;
 }
 
-/* CONTEÚDO DO CARD (LADO DIREITO) */
-.project-content {
-    padding: 2.2rem 2.2rem 2.2rem 2rem;
+.slide-counter {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: rgba(8, 9, 11, .6);
+    color: #e9ecf1;
+    font-family: var(--font-mono);
+    font-size: .68rem;
+}
+
+/* Capa gerada (repositórios sem capturas) */
+.code-cover {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    padding: var(--space-5);
+    background:
+        radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 50%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 22px 22px,
+        var(--surface-2);
+    font-family: var(--font-mono);
 }
 
-.project-header {
+.code-cover-top {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 0.8rem;
+    align-items: center;
+    gap: 6px;
 }
 
-.project-content h3 {
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--text-color, #111827);
-    line-height: 1.3;
+.code-cover-top i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--line-strong);
 }
 
-.project-badge {
-    background: rgba(0, 0, 0, 0.05);
-    color: var(--text-color, #111827);
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 20px;
-    border: 1px solid var(--glass-border, rgba(0, 0, 0, 0.08));
+.code-cover-top span {
+    margin-left: 8px;
+    font-size: .7rem;
+    color: var(--text-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.project-content p {
-    color: var(--text-muted, #4b5563);
-    font-size: 0.92rem;
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
+.code-cover-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1rem + 1.4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+    color: var(--text);
 }
 
-/* STACKS / TAGS MINIMALISTAS */
-.project-tech {
+.code-cover-title::before {
+    content: "> ";
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 400;
+}
+
+.code-cover-langs {
+    display: grid;
+    gap: 6px;
+}
+
+.code-cover-langs li {
+    display: grid;
+    grid-template-columns: 112px 1fr 44px;
+    align-items: center;
+    gap: 10px;
+    font-size: .68rem;
+    color: var(--text-2);
+}
+
+.code-cover-langs .bar {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.code-cover-langs .bar span {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    border-radius: inherit;
+    background: var(--c, var(--accent));
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1.2s var(--ease-out);
+}
+
+.project-card.is-visible .code-cover-langs .bar span {
+    transform: scaleX(1);
+}
+
+.code-cover-langs .pct {
+    text-align: right;
+    color: var(--text-3);
+}
+
+/* Corpo do card */
+.project-body {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--space-3);
+    padding: var(--space-5);
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.project-meta .cat {
+    color: var(--accent);
+}
+
+.project-meta .sep {
+    opacity: .5;
+}
+
+.badge {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.badge.is-done {
+    color: #3fb27f;
+    border-color: color-mix(in srgb, #3fb27f 45%, transparent);
+}
+
+.badge.is-wip {
+    color: #d9a03a;
+    border-color: color-mix(in srgb, #d9a03a 45%, transparent);
+}
+
+[data-theme="light"] .badge.is-done { color: #1d7a52; }
+[data-theme="light"] .badge.is-wip { color: #8a5a00; }
+
+.project-body h3 {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: -.025em;
+}
+
+.project-body p {
+    color: var(--text-2);
+    font-size: .94rem;
+}
+
+.lang-bar {
+    display: flex;
+    height: 6px;
+    margin-top: auto;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    background: var(--line);
+    gap: 2px;
+}
+
+.lang-bar span {
+    height: 100%;
+    background: var(--c);
+}
+
+.lang-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    color: var(--text-3);
+}
+
+.lang-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lang-legend li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--c);
+}
+
+.tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 1.8rem;
 }
 
-.project-tech span {
-    background: rgba(0, 0, 0, 0.03);
-    border: 1px solid var(--glass-border, rgba(0, 0, 0, 0.08));
-    color: var(--text-color, #374151);
+.tags li {
     padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.78rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-size: .74rem;
     font-weight: 500;
+    color: var(--text-2);
+    transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
-/* BOTÃO GITHUB INTEGRADO AO TEMA */
-.project-buttons {
-    margin-top: auto;
+.tags li:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
 }
 
-.btn-portfolio {
-    width: fit-content;
-    padding: 10px 20px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.3s ease;
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
 }
 
-/* RESPONSIVIDADE (MOBILE E TABLETS) */
-@media (max-width: 868px) {
-    .project-card {
-        grid-template-columns: 1fr;
-    }
-    
-    .project-carousel {
-        height: 240px;
-        min-height: 240px;
-    }
-
-    .project-content {
-        padding: 1.5rem;
-    }
-
-    .btn-portfolio {
-        width: 100%;
-        justify-content: center;
-    }
+.project-links .btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: .8rem;
 }
 
-/* Forçar visibilidade para animações de scroll */
-#projects-container .project-card {
-    opacity: 1 !important;
-    transform: translateY(0) !important;
-    visibility: visible !important;
+/* ==========================================
+   FORMULÁRIO
+   ========================================== */
+.contact-form {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.field {
+    position: relative;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 22px 16px 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elevated);
+    color: var(--text);
+    resize: vertical;
+    transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.field textarea {
+    min-height: 140px;
+}
+
+.field label {
+    position: absolute;
+    left: 17px;
+    top: 16px;
+    color: var(--text-3);
+    font-size: var(--fs-md);
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) ease;
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.field input:focus + label,
+.field textarea:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:not(:placeholder-shown) + label {
+    transform: translateY(-9px) scale(.74);
+    color: var(--accent);
+}
+
+.field.has-error input,
+.field.has-error textarea {
+    border-color: #e5484d;
+}
+
+.form-status {
+    min-height: 1.2em;
+    font-size: var(--fs-sm);
+    color: var(--text-2);
+}
+
+.form-status.is-error {
+    color: #ff6b70;
+}
+
+[data-theme="light"] .form-status.is-error {
+    color: #c62a2f;
+}
+
+.form-status.is-ok {
+    color: var(--accent);
+}
+
+.contact-form .btn {
+    justify-self: start;
+}
+
+.form-note {
+    font-size: var(--fs-xs);
+    color: var(--text-3);
+}
+
+/* ==========================================
+   CURSOR
+   ========================================== */
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    pointer-events: none;
+    opacity: 0;
+    transition: width .3s var(--ease-out), height .3s var(--ease-out), margin .3s var(--ease-out), background .3s ease, opacity .3s ease;
+    mix-blend-mode: normal;
+}
+
+.cursor.is-active {
+    opacity: .9;
+}
+
+.cursor.is-hover {
+    width: 60px;
+    height: 60px;
+    margin: -30px 0 0 -30px;
+    background: var(--accent-soft);
 }
